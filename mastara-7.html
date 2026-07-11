@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مسطرة — حساب وتسعير الألمنيوم والزجاج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate-950:#151a20;
+    --slate-900:#1f2730;
+    --slate-800:#2b3644;
+    --slate-700:#3c4a5a;
+    --steel-400:#7c93a3;
+    --steel-200:#c7d2d9;
+    --silver-100:#eef1f3;
+    --silver-50:#f7f8f9;
+    --bronze-500:#b8763d;
+    --bronze-600:#9c5f2c;
+    --bronze-100:#f3e2d0;
+    --glass-teal:#3b8fa0;
+    --danger:#b0453d;
+    --ok:#3d8361;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(21,26,32,.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--silver-100);
+    color:var(--slate-900);
+    font-family:'Tajawal',sans-serif;
+    min-height:100vh;
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,.brand,.num{font-family:'Cairo',sans-serif;}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background:linear-gradient(135deg,var(--slate-950),var(--slate-800));
+    color:var(--silver-50);
+    padding:18px 16px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 26px);
+    pointer-events:none;
+  }
+  .brand{
+    font-weight:900; font-size:22px; letter-spacing:.5px;
+    display:flex; align-items:center; gap:8px; position:relative;
+  }
+  .brand .bar{
+    width:26px;height:8px;border-radius:3px;
+    background:linear-gradient(90deg,var(--bronze-500),var(--glass-teal));
+    flex:none;
+  }
+  .brand-sub{font-size:12px;color:var(--steel-200);margin-top:2px;position:relative;}
+
+  .screen{display:none; padding:14px 14px 90px;}
+  .screen.active{display:block;}
+
+  /* ===== Cards ===== */
+  .card{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;
+    margin-bottom:12px;
+    border:1px solid #e3e7ea;
+  }
+  .card h3{margin:0 0 12px; font-size:15px; color:var(--slate-800); display:flex; align-items:center; gap:8px;}
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--bronze-500);flex:none;}
+
+  /* ===== Buttons ===== */
+  .btn{
+    border:none; border-radius:12px; padding:13px 16px;
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:15px;
+    cursor:pointer; width:100%; transition:transform .08s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:linear-gradient(135deg,var(--slate-800),var(--slate-950)); color:#fff;}
+  .btn-accent{background:linear-gradient(135deg,var(--bronze-500),var(--bronze-600)); color:#fff;}
+  .btn-teal{background:var(--glass-teal); color:#fff;}
+  .btn-ghost{background:var(--silver-100); color:var(--slate-800); border:1px solid #d8dee2;}
+  .btn-danger{background:#fff; color:var(--danger); border:1.5px solid var(--danger);}
+  .btn-sm{padding:9px 12px; font-size:13px; width:auto;}
+  .row-btns{display:flex; gap:10px;}
+  .row-btns .btn{flex:1;}
+
+  /* ===== Inputs ===== */
+  label{display:block; font-size:13px; color:var(--slate-700); margin-bottom:6px; font-weight:600;}
+  input[type=text], input[type=number]{
+    width:100%; padding:12px 14px; border-radius:12px;
+    border:1.5px solid #dbe1e5; background:var(--silver-50);
+    font-family:'Tajawal',sans-serif; font-size:15px; color:var(--slate-900);
+    outline:none; transition:border-color .15s;
+  }
+  input:focus{border-color:var(--glass-teal); background:#fff;}
+  .field{margin-bottom:12px;}
+  .field-row{display:flex; gap:10px;}
+  .field-row .field{flex:1;}
+
+  /* segmented type selector */
+  .segmented{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .seg-btn{
+    flex:1 1 30%; text-align:center; padding:12px 6px; border-radius:12px;
+    border:1.5px solid #dbe1e5; background:var(--silver-50);
+    font-family:'Cairo',sans-serif; font-weight:700; font-size:13.5px;
+    color:var(--slate-700); cursor:pointer;
+  }
+  .seg-btn.active{
+    background:var(--slate-900); color:#fff; border-color:var(--slate-900);
+  }
+
+  .checkline{
+    display:flex; align-items:center; gap:10px; padding:10px 4px;
+    cursor:pointer; user-select:none;
+  }
+  .checkline input{width:19px;height:19px;accent-color:var(--bronze-500);}
+  .checkline span{font-size:14px; color:var(--slate-800); font-weight:600;}
+
+  .conditional{
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .25s ease, opacity .2s ease, margin .2s ease;
+  }
+  .conditional.show{max-height:400px; opacity:1;}
+
+  /* ===== Results ===== */
+  .result-box{
+    background:var(--slate-950); border-radius:var(--radius);
+    padding:16px; color:#fff; display:none;
+  }
+  .result-box.show{display:block;}
+  .result-grid{display:flex; justify-content:space-between; margin-bottom:6px;}
+  .result-grid .lbl{color:var(--steel-200); font-size:13px;}
+  .result-grid .val{font-family:'Cairo',sans-serif; font-weight:700; font-size:16px;}
+  .result-grid.total .val{color:var(--bronze-500); font-size:22px;}
+  hr.thin{border:none; border-top:1px solid rgba(255,255,255,.12); margin:10px 0;}
+
+  /* item pill in session list */
+  .item-pill{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--silver-50); border:1px solid #e3e7ea;
+    border-radius:12px; padding:11px 13px; margin-bottom:8px;
+  }
+  .item-pill .name{font-weight:700; font-size:14px; color:var(--slate-900);}
+  .item-pill .meta{font-size:12px; color:var(--steel-400); margin-top:2px;}
+  .item-pill .price{font-family:'Cairo',sans-serif; font-weight:700; color:var(--glass-teal); font-size:14.5px;}
+  .item-pill .del{color:var(--danger); font-size:18px; padding:4px 8px; cursor:pointer; flex:none;}
+  .item-pill .edit{color:var(--slate-700); font-size:16px; padding:4px 8px; cursor:pointer; flex:none;}
+
+  .session-total{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 4px 4px; font-family:'Cairo',sans-serif;
+  }
+  .session-total .val{font-size:20px; font-weight:900; color:var(--slate-950);}
+  .session-total.sub .val{font-size:15px; color:var(--steel-400); font-weight:700;}
+  .session-total.grand{border-top:1px dashed #d8dee2; margin-top:6px;}
+  .session-total.grand .val{color:var(--bronze-500);}
+  .session-total.remain .val{color:var(--danger);}
+
+  /* قائمة الدفعات */
+  .payment-row{display:flex; gap:8px; align-items:center; margin-bottom:8px;}
+  .payment-row input{flex:1;}
+  .payment-row .del{color:var(--danger); font-size:18px; padding:4px 8px; cursor:pointer; flex:none;}
+  .add-payment-btn{
+    background:none; border:1px dashed #c7d2d9; color:var(--slate-800);
+    border-radius:10px; padding:9px; font-size:13px; width:100%; cursor:pointer;
+    font-family:'Tajawal',sans-serif; font-weight:600;
+  }
+
+  /* ===== Customer list ===== */
+  .search-bar{position:relative; margin-bottom:14px;}
+  .search-bar input{padding-right:38px;}
+  .search-bar::before{
+    content:"⌕"; position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    color:var(--steel-400); font-size:18px;
+  }
+  .cust-card{
+    background:#fff; border-radius:var(--radius); padding:14px 16px;
+    margin-bottom:10px; box-shadow:var(--shadow); border:1px solid #e3e7ea;
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  }
+  .cust-card .info .name{font-family:'Cairo',sans-serif; font-weight:700; font-size:15.5px; color:var(--slate-900);}
+  .cust-card .info .sub{font-size:12px; color:var(--steel-400); margin-top:3px;}
+  .cust-card .amt{font-family:'Cairo',sans-serif; font-weight:800; color:var(--bronze-600); font-size:15px;}
+  .empty-state{
+    text-align:center; padding:50px 20px; color:var(--steel-400);
+  }
+  .empty-state .icon{font-size:42px; margin-bottom:10px; opacity:.5;}
+
+  .fab{
+    position:fixed; bottom:20px; left:16px; right:16px; z-index:20;
+  }
+  .backlink{
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--steel-200); font-size:13px; cursor:pointer; margin-bottom:2px;
+  }
+  .type-badge{
+    display:inline-block; font-size:11px; font-weight:700; padding:3px 9px;
+    border-radius:20px; background:var(--bronze-100); color:var(--bronze-600);
+    font-family:'Cairo',sans-serif;
+  }
+  .toast{
+    position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--slate-950); color:#fff; padding:11px 20px; border-radius:30px;
+    font-size:13.5px; opacity:0; transition:all .25s ease; z-index:50; pointer-events:none;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  textarea.hidden-io{position:absolute; opacity:0; height:0; width:0; pointer-events:none;}
+
+  /* ===== Home menu tiles ===== */
+  .menu-tile{
+    display:flex; align-items:center; gap:14px;
+    background:#fff; border:1px solid #e3e7ea; border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:18px 16px; margin-bottom:12px; cursor:pointer;
+  }
+  .menu-tile .ico{
+    width:46px; height:46px; border-radius:14px; flex:none;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    background:var(--bronze-100); color:var(--bronze-600);
+  }
+  .menu-tile .txt{flex:1;}
+  .menu-tile .txt .t{font-weight:800; font-size:15.5px; color:var(--slate-900); font-family:'Cairo',sans-serif;}
+  .menu-tile .txt .s{font-size:12.5px; color:var(--steel-400); margin-top:2px;}
+  .menu-tile .arrow{color:var(--steel-400); font-size:20px; flex:none;}
+  .menu-tile.stacked{flex-direction:column; align-items:stretch; cursor:default;}
+  .menu-tile.stacked .row1{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== الشاشة الرئيسية ===================== -->
+<div id="screen-home" class="screen active">
+  <div class="topbar">
+    <div class="brand"><span class="bar"></span> مسطرة</div>
+    <div class="brand-sub">القائمة الرئيسية</div>
+  </div>
+  <div style="padding:14px;">
+    <div class="menu-tile" onclick="goToList()">
+      <div class="ico">📋</div>
+      <div class="txt"><div class="t">سجل العملاء</div><div class="s">عرض وبحث كل العملاء المحفوظين</div></div>
+      <div class="arrow">‹</div>
+    </div>
+
+    <div class="menu-tile" onclick="goToPriceScreenFromList()">
+      <div class="ico">🧮</div>
+      <div class="txt"><div class="t">حساب العميل</div><div class="s">تسعير عميل وتسجيل الدفعات</div></div>
+      <div class="arrow">‹</div>
+    </div>
+
+    <div class="menu-tile stacked">
+      <div class="row1">
+        <div class="ico">💾</div>
+        <div class="txt"><div class="t">نسخة احتياطية</div><div class="s">تصدير أو استيراد كل البيانات</div></div>
+      </div>
+      <div class="row-btns">
+        <button class="btn btn-ghost btn-sm" onclick="exportBackup()">⭳ تصدير نسخة</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">⭱ استيراد نسخة</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+
+    <div class="menu-tile" onclick="startNewCustomer()">
+      <div class="ico">➕</div>
+      <div class="txt"><div class="t">إضافة عميل</div><div class="s">قياس قطع جديدة لعميل</div></div>
+      <div class="arrow">‹</div>
+    </div>
+
+    <div class="menu-tile" onclick="showScreen('screen-dorf')">
+      <div class="ico">🪟</div>
+      <div class="txt"><div class="t">حاسبة الدرف والزجاج</div><div class="s">شنكل، كعب، ومقاس الزجاج</div></div>
+      <div class="arrow">‹</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شاشة حاسبة الدرف والزجاج ===================== -->
+<div id="screen-dorf" class="screen">
+  <div class="topbar">
+    <div class="backlink" onclick="goToHome()">← الرئيسية</div>
+    <div class="brand"><span class="bar"></span> حاسبة الدرف والزجاج</div>
+  </div>
+  <div style="padding:14px;">
+    <div class="card">
+      <div class="field-row">
+        <div class="field">
+          <label>طول الشباك (سم)</label>
+          <input type="number" inputmode="decimal" id="dorfLen" placeholder="0">
+        </div>
+        <div class="field">
+          <label>عرض الشباك (سم)</label>
+          <input type="number" inputmode="decimal" id="dorfWid" placeholder="0">
+        </div>
+      </div>
+
+      <label>إنزال الشنكل (من الطول)</label>
+      <div class="segmented" id="shankalSeg">
+        <div class="seg-btn active" data-val="3.5" onclick="selectShankal(3.5)">3.5</div>
+        <div class="seg-btn" data-val="3.7" onclick="selectShankal(3.7)">3.7</div>
+        <div class="seg-btn" data-val="4" onclick="selectShankal(4)">4</div>
+      </div>
+
+      <label>إنزال الكعب (من العرض)</label>
+      <div class="segmented" id="kaabSeg">
+        <div class="seg-btn active" data-val="20" onclick="selectKaab(20)">20</div>
+        <div class="seg-btn" data-val="20.4" onclick="selectKaab(20.4)">20.4</div>
+        <div class="seg-btn" data-val="20.8" onclick="selectKaab(20.8)">20.8</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="calcDorf()" style="margin-top:6px;">🖩 احسب</button>
+
+      <div id="dorfResultBox" class="result-box">
+        <div class="result-grid"><span class="lbl">شنكل (طول الدرفة) — لكل درفة ×2</span><span class="val" id="dorfShankalVal">—</span></div>
+        <div class="result-grid"><span class="lbl">كعب (عرض الدرفة) — لكل درفة ×2</span><span class="val" id="dorfKaabVal">—</span></div>
+        <hr class="thin">
+        <div class="result-grid"><span class="lbl">طول الزجاج</span><span class="val" id="dorfGlassLenVal">—</span></div>
+        <div class="result-grid total"><span class="lbl">عرض الزجاج</span><span class="val" id="dorfGlassWidVal">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شاشة سجل العملاء ===================== -->
+<div id="screen-list" class="screen">
+  <div class="topbar">
+    <div class="backlink" onclick="goToHome()">← الرئيسية</div>
+    <div class="brand"><span class="bar"></span> مسطرة</div>
+    <div class="brand-sub">سجل العملاء</div>
+  </div>
+  <div style="padding:14px;">
+    <div id="pickBanner" style="display:none; align-items:center; justify-content:space-between; background:#fff4e6; border:1px solid #ffd8a8; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:13px; font-weight:700; color:#c96a1d;">
+      <span>اختر عميل لعمل حسابه 👇</span>
+      <span style="cursor:pointer; text-decoration:underline;" onclick="cancelPricePick()">إلغاء</span>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="ابحث باسم العميل...">
+    </div>
+    <div id="customerList"></div>
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <div class="icon">📋</div>
+      <div>ما في عملاء محفوظين لسا</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شاشة العميل الجديد / الحساب ===================== -->
+<div id="screen-work" class="screen">
+  <div class="topbar">
+    <div class="backlink" onclick="goToList()">← سجل العملاء</div>
+    <div class="brand"><span class="bar"></span> <span id="workTitle">عميل جديد</span></div>
+  </div>
+
+  <div style="padding:14px;">
+    <div class="card">
+      <div class="field">
+        <label>اسم العميل</label>
+        <input type="text" id="custName" placeholder="مثال: أبو محمد">
+      </div>
+
+      <label>نوع العمل</label>
+      <div class="segmented" id="typeSeg">
+        <div class="seg-btn active" data-type="شباك" onclick="selectType('شباك')">شباك</div>
+        <div class="seg-btn" data-type="أباجور" onclick="selectType('أباجور')">أباجور</div>
+        <div class="seg-btn" data-type="غير ذلك" onclick="selectType('غير ذلك')">غير ذلك</div>
+        <div class="seg-btn" data-type="باب" onclick="selectType('باب')">باب</div>
+        <div class="seg-btn" data-type="طاقة" onclick="selectType('طاقة')">طاقة</div>
+        <div class="seg-btn" data-type="ثوابت" onclick="selectType('ثوابت')">ثوابت</div>
+      </div>
+
+      <div class="field">
+        <label>اسم القطعة <span style="font-weight:400;color:var(--steel-400)">(اختياري)</span></label>
+        <input type="text" id="itemName" placeholder="مثال: شباك الصالون">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="lenLabel">الطول (سم)</label>
+          <input type="number" inputmode="decimal" id="lenInput" placeholder="0">
+        </div>
+        <div class="field">
+          <label>العرض (سم)</label>
+          <input type="number" inputmode="decimal" id="widInput" placeholder="0">
+        </div>
+      </div>
+
+      <!-- حقول الشباك فقط -->
+      <div id="windowFields" class="conditional show">
+        <div class="field-row">
+          <div class="field">
+            <label>الحاجب (سم)</label>
+            <input type="number" inputmode="decimal" id="hajebInput" placeholder="0">
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <label class="checkline" style="padding:0 0 12px;">
+              <input type="checkbox" id="meshCheck">
+              <span>ثلث المساحة (منخل)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn btn-primary" onclick="calculate()">🖩 احسب القطعة</button>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-grid"><span class="lbl">القياس الأساسي</span><span class="val" id="resRaw">—</span></div>
+        <div class="result-grid" id="resAdjRow"><span class="lbl">القياس مع الحاجب</span><span class="val" id="resAdj">—</span></div>
+        <hr class="thin">
+        <div class="result-grid total"><span class="lbl">المساحة</span><span class="val" id="resArea">—</span></div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-teal" id="addBtn" onclick="addToSession()" disabled style="flex:1;">+ أضف للعميل</button>
+        <button class="btn btn-ghost btn-sm" id="cancelEditBtn" onclick="cancelEditItem()" style="display:none; flex:none; width:auto; padding:13px 16px;">✕ إلغاء التعديل</button>
+      </div>
+    </div>
+
+    <div class="card" id="sessionCard" style="display:none;">
+      <h3><span class="dot"></span> قطع هذا العميل</h3>
+      <div id="sessionItems"></div>
+      <div class="session-total sub" id="sessionAbajourRow">
+        <span>مجموع مساحة الأباجور (سم)</span>
+        <span class="val" id="sessionAbajourVal">0</span>
+      </div>
+      <div class="session-total sub" id="sessionRestRow">
+        <span>مجموع مساحة الألمنيوم (سم)</span>
+        <span class="val" id="sessionRestVal">0</span>
+      </div>
+    </div>
+
+    <div class="row-btns" style="margin-top:4px;">
+      <button class="btn btn-accent" onclick="saveMeasurementsOnly()">💾 حفظ القياسات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شاشة حساب العميل (الأسعار والدفعات) ===================== -->
+<div id="screen-price" class="screen">
+  <div class="topbar">
+    <div class="backlink" onclick="showScreen('screen-work')">← إضافة قطع</div>
+    <div class="brand"><span class="bar"></span> حساب العميل</div>
+    <div class="brand-sub" id="priceCustName"></div>
+  </div>
+
+  <div style="padding:14px;">
+    <div class="card">
+      <h3><span class="dot"></span> مساحات هذا العميل</h3>
+      <div class="session-total sub" id="priceAbajourAreaRow">
+        <span>مجموع مساحة الأباجور (سم)</span>
+        <span class="val" id="priceAbajourAreaVal">0</span>
+      </div>
+      <div class="session-total sub" id="priceAluminumAreaRow">
+        <span>مجموع مساحة الألمنيوم (سم)</span>
+        <span class="val" id="priceAluminumAreaVal">0</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span> الأسعار</h3>
+      <div class="field" id="priceAbajourRow2">
+        <label>سعر متر الأباجور</label>
+        <input type="number" inputmode="decimal" id="priceAbajourInput" placeholder="0" oninput="updatePriceTotal()">
+      </div>
+      <div class="field" id="priceAluminumRow2">
+        <label>سعر متر الألمنيوم</label>
+        <input type="number" inputmode="decimal" id="priceAluminumInput" placeholder="0" oninput="updatePriceTotal()">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span> فروقات وإضافات</h3>
+      <div class="field-row">
+        <div class="field">
+          <label>فرق زجاج غير عادي</label>
+          <input type="number" inputmode="decimal" id="glassInput" placeholder="0" oninput="updatePriceTotal()">
+        </div>
+        <div class="field">
+          <label>إضافات ثابتة</label>
+          <input type="number" inputmode="decimal" id="addInput" placeholder="0" oninput="updatePriceTotal()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span> الدفعات</h3>
+      <div id="paymentsList"></div>
+      <button type="button" class="add-payment-btn" onclick="addPaymentField()">+ إضافة دفعة</button>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span> الملخص</h3>
+      <div class="session-total sub" id="priceAbajourSubRow">
+        <span>الأباجور × السعر</span>
+        <span class="val" id="priceAbajourSubVal">0</span>
+      </div>
+      <div class="session-total sub" id="priceAluminumSubRow">
+        <span>الألمنيوم × السعر</span>
+        <span class="val" id="priceAluminumSubVal">0</span>
+      </div>
+      <div class="session-total grand">
+        <span>الإجمالي الكلي</span>
+        <span class="val" id="sessionTotalVal">0</span>
+      </div>
+      <div class="session-total">
+        <span>مجموع الدفعات</span>
+        <span class="val" id="pricePaidVal">0</span>
+      </div>
+      <div class="session-total remain">
+        <span>المتبقي</span>
+        <span class="val" id="sessionRemainVal">0</span>
+      </div>
+    </div>
+
+    <div class="row-btns" style="margin-top:4px;">
+      <button class="btn btn-accent" onclick="saveCustomer()">💾 حفظ سجل العميل</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== شاشة عرض سجل عميل محفوظ ===================== -->
+<div id="screen-view" class="screen">
+  <div class="topbar">
+    <div class="backlink" onclick="goToList()">← سجل العملاء</div>
+    <div class="brand"><span class="bar"></span> <span id="viewTitle">عميل</span></div>
+    <div class="brand-sub" id="viewDate"></div>
+  </div>
+  <div style="padding:14px;">
+    <div class="card">
+      <div id="viewItems"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span> المساحات والأسعار</h3>
+      <div class="session-total sub" id="viewAbajourAreaRow">
+        <span>مجموع مساحة الأباجور (سم)</span>
+        <span class="val" id="viewAbajourAreaVal">0</span>
+      </div>
+      <div class="session-total sub" id="viewAbajourSubRow">
+        <span>الأباجور × السعر</span>
+        <span class="val" id="viewAbajourSubVal">0</span>
+      </div>
+      <div class="session-total sub" id="viewAluminumAreaRow">
+        <span>مجموع مساحة الألمنيوم (سم)</span>
+        <span class="val" id="viewAluminumAreaVal">0</span>
+      </div>
+      <div class="session-total sub" id="viewAluminumSubRow">
+        <span>الألمنيوم × السعر</span>
+        <span class="val" id="viewAluminumSubVal">0</span>
+      </div>
+      <div class="session-total" id="viewGlassRow">
+        <span>فرق زجاج غير عادي</span>
+        <span class="val" id="viewGlassVal">0</span>
+      </div>
+      <div class="session-total" id="viewAddRow">
+        <span>إضافات ثابتة</span>
+        <span class="val" id="viewAddVal">0</span>
+      </div>
+      <div class="session-total grand">
+        <span>الإجمالي الكلي</span>
+        <span class="val" id="viewTotalVal">0</span>
+      </div>
+      <div class="session-total">
+        <span>مجموع الدفعات</span>
+        <span class="val" id="viewPaidVal">0</span>
+      </div>
+      <div class="session-total remain">
+        <span>المتبقي</span>
+        <span class="val" id="viewRemainVal">0</span>
+      </div>
+    </div>
+    <div class="row-btns">
+      <button class="btn btn-ghost" onclick="continueCustomer()">✎ متابعة الإضافة لهذا العميل</button>
+      <button class="btn btn-danger btn-sm" style="flex:none; width:auto; padding:13px 18px;" onclick="deleteCustomer()">🗑</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== حالة التطبيق ===================== */
+const STORAGE_KEY = 'mastara_customers_v1';
+let customers = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentType = 'شباك';
+let session = { items: [], custId: null };
+let lastCalc = null;
+let viewingId = null;
+let editingIndex = null;
+let pricePickMode = false;
+
+function saveToStorage(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(customers)); }
+function fmt(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); }
+function fmtCm(areaM2){ return fmt(areaM2*100); }
+function areaTotalsByGroup(items){
+  let abajour = 0, rest = 0;
+  items.forEach(it=>{
+    if(it.type==='أباجور') abajour += it.area; else rest += it.area;
+  });
+  return { abajour, rest };
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ===================== تنقل بين الشاشات ===================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function goToList(){ pricePickMode=false; renderCustomerList(); showScreen('screen-list'); }
+function goToHome(){ showScreen('screen-home'); }
+
+/* ===================== حاسبة الدرف والزجاج ===================== */
+let dorfShankalDrop = 3.5;
+let dorfKaabDrop = 20;
+
+function selectShankal(v){
+  dorfShankalDrop = v;
+  document.querySelectorAll('#shankalSeg .seg-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.val)===v));
+}
+function selectKaab(v){
+  dorfKaabDrop = v;
+  document.querySelectorAll('#kaabSeg .seg-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.val)===v));
+}
+
+function calcDorf(){
+  const len = num('dorfLen');
+  const wid = num('dorfWid');
+  if(len<=0 || wid<=0){ toast('أدخل طول وعرض الشباك'); return; }
+
+  const shankal = len - dorfShankalDrop;
+  const kaab = (wid - dorfKaabDrop) / 2;
+  const glassLen = shankal - 10.5;
+  const glassWid = kaab + 1.5;
+
+  document.getElementById('dorfShankalVal').textContent = fmt(shankal) + ' سم';
+  document.getElementById('dorfKaabVal').textContent = fmt(kaab) + ' سم';
+  document.getElementById('dorfGlassLenVal').textContent = fmt(glassLen) + ' سم';
+  document.getElementById('dorfGlassWidVal').textContent = fmt(glassWid) + ' سم';
+  document.getElementById('dorfResultBox').classList.add('show');
+}
+
+function startNewCustomer(){
+  session = { items: [], custId: null };
+  document.getElementById('custName').value = '';
+  document.getElementById('itemName').value = '';
+  document.getElementById('workTitle').textContent = 'عميل جديد';
+  resetInputs();
+  resetCustomerTotals();
+  renderSession();
+  showScreen('screen-work');
+}
+
+function continueCustomer(){
+  const c = customers.find(x=>x.id===viewingId);
+  if(!c) return;
+  loadCustomerIntoSession(c);
+  document.getElementById('workTitle').textContent = c.name;
+  resetInputs();
+  renderSession();
+  showScreen('screen-work');
+}
+
+function loadCustomerIntoSession(c){
+  session = { items: [...c.items], custId: c.id };
+  document.getElementById('custName').value = c.name;
+  document.getElementById('priceAbajourInput').value = c.priceAbajour || '';
+  document.getElementById('priceAluminumInput').value = c.priceAluminum || '';
+  document.getElementById('glassInput').value = c.glass || '';
+  document.getElementById('addInput').value = c.add || '';
+  document.getElementById('paymentsList').innerHTML = '';
+  if(c.payments && c.payments.length){
+    c.payments.forEach(p=>addPaymentField(p));
+  } else {
+    addPaymentField();
+  }
+}
+
+function resetInputs(){
+  ['lenInput','widInput','hajebInput','itemName'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('meshCheck').checked=false;
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('addBtn').disabled = true;
+  lastCalc = null;
+}
+
+function resetCustomerTotals(){
+  document.getElementById('priceAbajourInput').value='';
+  document.getElementById('priceAluminumInput').value='';
+  document.getElementById('glassInput').value='';
+  document.getElementById('addInput').value='';
+  document.getElementById('paymentsList').innerHTML='';
+  addPaymentField();
+}
+
+/* ===================== اختيار نوع العمل ===================== */
+function selectType(t){
+  currentType = t;
+  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.type===t));
+  const winFields = document.getElementById('windowFields');
+  const lenLabel = document.getElementById('lenLabel');
+  if(t==='شباك'){
+    winFields.classList.add('show');
+    lenLabel.textContent = 'الطول (سم)';
+  } else if(t==='أباجور'){
+    winFields.classList.remove('show');
+    lenLabel.textContent = 'الارتفاع (سم)';
+  } else {
+    winFields.classList.remove('show');
+    lenLabel.textContent = 'الطول (سم)';
+  }
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('addBtn').disabled = true;
+}
+
+/* ===================== الحساب ===================== */
+function num(id){
+  const v = document.getElementById(id).value;
+  return v === '' || isNaN(v) ? 0 : parseFloat(v);
+}
+
+function calculate(){
+  const length = num('lenInput');
+  const width  = num('widInput');
+  if(length<=0 || width<=0){ toast('أدخل الطول والعرض'); return; }
+
+  let area, rawTxt, adjTxt, showAdj, hajebVal=0, meshVal=false;
+  if(currentType==='شباك'){
+    hajebVal = num('hajebInput');
+    meshVal = document.getElementById('meshCheck').checked;
+    const ml = length + hajebVal*2;
+    const mw = width + hajebVal*2;
+    area = (ml*mw)/10000;
+    if(meshVal){
+      area = area + (area/3);
+    }
+    rawTxt = `${fmt(length)} × ${fmt(width)}`;
+    adjTxt = `${fmt(ml)} × ${fmt(mw)}`;
+    showAdj = hajebVal>0;
+  } else if(currentType==='أباجور'){
+    const mh = length + 25; // 25 سم ثابتة على الارتفاع
+    area = (mh*width)/10000;
+    rawTxt = `${fmt(length)} × ${fmt(width)}`;
+    adjTxt = `${fmt(mh)} × ${fmt(width)}`;
+    showAdj = true;
+  } else {
+    area = (length*width)/10000;
+    rawTxt = `${fmt(length)} × ${fmt(width)}`;
+    adjTxt = rawTxt;
+    showAdj = false;
+  }
+
+  lastCalc = { area, rawTxt, adjTxt, lenRaw: length, widRaw: width, hajeb: hajebVal, mesh: meshVal };
+
+  document.getElementById('resRaw').textContent = rawTxt + ' سم';
+  document.getElementById('resAdjRow').style.display = showAdj ? 'flex' : 'none';
+  document.getElementById('resAdj').textContent = adjTxt + ' سم';
+  document.getElementById('resArea').textContent = fmtCm(area) + ' سم';
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('addBtn').disabled = false;
+}
+
+/* ===================== إضافة للجلسة ===================== */
+function addToSession(){
+  if(!lastCalc) return;
+  const name = document.getElementById('itemName').value.trim() || ('قطعة ' + (session.items.length+1));
+  const itemData = {
+    name, type: currentType,
+    area: lastCalc.area,
+    rawTxt: lastCalc.rawTxt,
+    adjTxt: lastCalc.adjTxt,
+    lenRaw: lastCalc.lenRaw,
+    widRaw: lastCalc.widRaw,
+    hajeb: lastCalc.hajeb,
+    mesh: lastCalc.mesh
+  };
+  if(editingIndex !== null){
+    session.items[editingIndex] = itemData;
+    editingIndex = null;
+    document.getElementById('addBtn').textContent = '+ أضف للعميل';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+    toast('تم تحديث: ' + name);
+  } else {
+    session.items.push(itemData);
+    toast('انضافت: ' + name);
+  }
+  renderSession();
+  document.getElementById('itemName').value='';
+  resetInputs();
+}
+
+function editItem(idx){
+  const it = session.items[idx];
+  if(!it) return;
+  editingIndex = idx;
+  document.getElementById('itemName').value = it.name;
+  selectType(it.type);
+  document.getElementById('lenInput').value = it.lenRaw;
+  document.getElementById('widInput').value = it.widRaw;
+  document.getElementById('hajebInput').value = it.hajeb || '';
+  document.getElementById('meshCheck').checked = !!it.mesh;
+  document.getElementById('addBtn').textContent = '✓ تحديث القطعة';
+  document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('addBtn').disabled = true;
+  toast('عدّل القياس واضغط "تحديث القطعة"');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function cancelEditItem(){
+  editingIndex = null;
+  document.getElementById('addBtn').textContent = '+ أضف للعميل';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('itemName').value='';
+  resetInputs();
+}
+
+function removeItem(idx){
+  session.items.splice(idx,1);
+  if(editingIndex !== null){
+    cancelEditItem();
+  }
+  renderSession();
+}
+
+function renderSession(){
+  const wrap = document.getElementById('sessionItems');
+  const card = document.getElementById('sessionCard');
+  if(session.items.length===0){
+    card.style.display='none';
+    return;
+  }
+  card.style.display='block';
+  wrap.innerHTML = session.items.map((it,i)=>`
+    <div class="item-pill">
+      <div>
+        <div class="name">${it.name} <span class="type-badge">${it.type}</span></div>
+        <div class="meta">${it.rawTxt}${it.adjTxt && it.adjTxt!==it.rawTxt ? ' ← '+it.adjTxt : ''} سم</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="price">${fmtCm(it.area)} سم</div>
+        <div class="edit" onclick="editItem(${i})">✎</div>
+        <div class="del" onclick="removeItem(${i})">✕</div>
+      </div>
+    </div>
+  `).join('');
+
+  const areas = areaTotalsByGroup(session.items);
+  document.getElementById('sessionAbajourRow').style.display = areas.abajour>0 ? 'flex' : 'none';
+  document.getElementById('sessionAbajourVal').textContent = fmtCm(areas.abajour) + ' سم';
+  document.getElementById('sessionRestRow').style.display = areas.rest>0 ? 'flex' : 'none';
+  document.getElementById('sessionRestVal').textContent = fmtCm(areas.rest) + ' سم';
+}
+
+/* ===================== حفظ القياسات فقط (بدون تسعير) ===================== */
+function saveMeasurementsOnly(){
+  const name = document.getElementById('custName').value.trim();
+  if(!name){ toast('أدخل اسم العميل'); return; }
+  if(session.items.length===0){ toast('أضف قطعة واحدة على الأقل'); return; }
+
+  if(session.custId){
+    const c = customers.find(x=>x.id===session.custId);
+    c.name = name;
+    c.items = session.items;
+    c.date = new Date().toISOString();
+  } else {
+    customers.unshift({
+      id: name + '_' + Date.now(),
+      name, date: new Date().toISOString(),
+      items: session.items,
+      priceAbajour: 0, priceAluminum: 0,
+      glass: 0, add: 0, payments: [], paidAll: 0,
+      totalAll: null, remain: null
+    });
+  }
+  saveToStorage();
+  toast('تم حفظ القياسات ✓ — سعّرها لاحقاً من "حساب العميل" بالشاشة الرئيسية');
+  goToList();
+}
+
+/* ===================== شاشة حساب العميل ===================== */
+function goToPriceScreen(){
+  const name = document.getElementById('custName').value.trim();
+  if(!name){ toast('أدخل اسم العميل'); return; }
+  if(session.items.length===0){ toast('أضف قطعة واحدة على الأقل'); return; }
+
+  document.getElementById('priceCustName').textContent = name;
+  const areas = areaTotalsByGroup(session.items);
+
+  document.getElementById('priceAbajourAreaRow').style.display = areas.abajour>0 ? 'flex' : 'none';
+  document.getElementById('priceAbajourAreaVal').textContent = fmtCm(areas.abajour) + ' سم';
+  document.getElementById('priceAbajourRow2').style.display = areas.abajour>0 ? 'block' : 'none';
+
+  document.getElementById('priceAluminumAreaRow').style.display = areas.rest>0 ? 'flex' : 'none';
+  document.getElementById('priceAluminumAreaVal').textContent = fmtCm(areas.rest) + ' سم';
+  document.getElementById('priceAluminumRow2').style.display = areas.rest>0 ? 'block' : 'none';
+
+  updatePriceTotal();
+  showScreen('screen-price');
+}
+
+function goToPriceScreenFromList(){
+  if(customers.length===0){ toast('أضف عميل وقطعه الأول من "+ عميل جديد"'); return; }
+  pricePickMode = true;
+  renderCustomerList();
+  showScreen('screen-list');
+}
+
+function cancelPricePick(){
+  pricePickMode = false;
+  renderCustomerList();
+}
+
+function pickCustomerForPricing(id){
+  const c = customers.find(x=>x.id===id);
+  if(!c) return;
+  loadCustomerIntoSession(c);
+  document.getElementById('workTitle').textContent = c.name;
+  pricePickMode = false;
+  goToPriceScreen();
+}
+
+/* ===================== فرق الزجاج + الإضافات + الدفعات (مرة واحدة لكل عميل) ===================== */
+function addPaymentField(value){
+  const wrap = document.getElementById('paymentsList');
+  const row = document.createElement('div');
+  row.className = 'payment-row';
+  row.innerHTML = `
+    <input type="number" inputmode="decimal" class="payment-input" placeholder="0" oninput="updatePriceTotal()">
+    <div class="del" onclick="removePaymentField(this)">✕</div>
+  `;
+  wrap.appendChild(row);
+  if(value !== undefined && value !== null){
+    row.querySelector('.payment-input').value = value;
+  }
+  updatePriceTotal();
+}
+
+function removePaymentField(btn){
+  const wrap = document.getElementById('paymentsList');
+  btn.closest('.payment-row').remove();
+  if(wrap.children.length===0) addPaymentField();
+  updatePriceTotal();
+}
+
+function collectPayments(){
+  return Array.from(document.querySelectorAll('.payment-input'))
+    .map(inp=> inp.value==='' || isNaN(inp.value) ? 0 : parseFloat(inp.value))
+    .filter(v=>v>0);
+}
+
+function updatePriceTotal(){
+  const areas = areaTotalsByGroup(session.items);
+  const priceAbajour = num('priceAbajourInput');
+  const priceAluminum = num('priceAluminumInput');
+  const abajourSub = areas.abajour * priceAbajour;
+  const aluminumSub = areas.rest * priceAluminum;
+  const glass = num('glassInput');
+  const add = num('addInput');
+  const paidAll = collectPayments().reduce((s,v)=>s+v,0);
+  const totalAll = abajourSub + aluminumSub + glass + add;
+  const remain = totalAll - paidAll;
+
+  document.getElementById('priceAbajourSubRow').style.display = areas.abajour>0 ? 'flex' : 'none';
+  document.getElementById('priceAbajourSubVal').textContent = fmt(abajourSub);
+  document.getElementById('priceAluminumSubRow').style.display = areas.rest>0 ? 'flex' : 'none';
+  document.getElementById('priceAluminumSubVal').textContent = fmt(aluminumSub);
+  document.getElementById('sessionTotalVal').textContent = fmt(totalAll);
+  document.getElementById('pricePaidVal').textContent = fmt(paidAll);
+  document.getElementById('sessionRemainVal').textContent = fmt(remain);
+}
+
+/* ===================== حفظ العميل ===================== */
+function saveCustomer(){
+  const name = document.getElementById('custName').value.trim();
+  if(!name){ toast('أدخل اسم العميل'); return; }
+  if(session.items.length===0){ toast('أضف قطعة واحدة على الأقل'); return; }
+
+  const areas = areaTotalsByGroup(session.items);
+  const priceAbajour = num('priceAbajourInput');
+  const priceAluminum = num('priceAluminumInput');
+  const abajourSub = areas.abajour * priceAbajour;
+  const aluminumSub = areas.rest * priceAluminum;
+  const glass = num('glassInput');
+  const add = num('addInput');
+  const payments = collectPayments();
+  const paidAll = payments.reduce((s,v)=>s+v,0);
+  const totalAll = abajourSub + aluminumSub + glass + add;
+  const remain = totalAll - paidAll;
+
+  if(session.custId){
+    const c = customers.find(x=>x.id===session.custId);
+    c.name = name;
+    c.items = session.items;
+    c.priceAbajour = priceAbajour; c.priceAluminum = priceAluminum;
+    c.glass = glass; c.add = add;
+    c.payments = payments; c.paidAll = paidAll;
+    c.totalAll = totalAll; c.remain = remain;
+    c.date = new Date().toISOString();
+  } else {
+    customers.unshift({
+      id: name + '_' + Date.now(),
+      name, date: new Date().toISOString(),
+      items: session.items,
+      priceAbajour, priceAluminum,
+      glass, add, payments, paidAll,
+      totalAll, remain
+    });
+  }
+  saveToStorage();
+  toast('تم حفظ سجل العميل ✓');
+  goToList();
+}
+
+/* ===================== سجل العملاء ===================== */
+function renderCustomerList(){
+  const wrap = document.getElementById('customerList');
+  const empty = document.getElementById('emptyState');
+  const banner = document.getElementById('pickBanner');
+  banner.style.display = pricePickMode ? 'flex' : 'none';
+  const q = (document.getElementById('searchInput').value||'').trim();
+  const filtered = customers.filter(c=>c.name.includes(q));
+  if(filtered.length===0){ wrap.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  const clickFn = pricePickMode ? 'pickCustomerForPricing' : 'viewCustomer';
+  wrap.innerHTML = filtered.map(c=>`
+    <div class="cust-card" onclick="${clickFn}('${c.id}')">
+      <div class="info">
+        <div class="name">${c.name}</div>
+        <div class="sub">${new Date(c.date).toLocaleDateString('ar-EG')} · ${c.items.length} قطعة</div>
+      </div>
+      <div class="amt">${c.totalAll!=null ? fmt(c.totalAll) : '—'}</div>
+    </div>
+  `).join('');
+}
+document.getElementById('searchInput').addEventListener('input', renderCustomerList);
+
+function viewCustomer(id){
+  viewingId = id;
+  const c = customers.find(x=>x.id===id);
+  if(!c) return;
+  document.getElementById('viewTitle').textContent = c.name;
+  document.getElementById('viewDate').textContent = new Date(c.date).toLocaleString('ar-EG');
+  document.getElementById('viewItems').innerHTML = c.items.map(it=>`
+    <div class="item-pill">
+      <div>
+        <div class="name">${it.name} <span class="type-badge">${it.type}</span></div>
+        <div class="meta">${it.rawTxt || ''}${it.adjTxt && it.adjTxt!==it.rawTxt ? ' ← '+it.adjTxt : ''} سم</div>
+      </div>
+      <div class="price">${fmtCm(it.area)} سم</div>
+    </div>
+  `).join('');
+
+  const areas = areaTotalsByGroup(c.items);
+  const priceAbajour = c.priceAbajour || 0;
+  const priceAluminum = c.priceAluminum || 0;
+  const abajourSub = areas.abajour * priceAbajour;
+  const aluminumSub = areas.rest * priceAluminum;
+  const glass = c.glass || 0;
+  const add = c.add || 0;
+  const paidAll = c.paidAll != null ? c.paidAll : 0;
+  const totalAll = c.totalAll != null ? c.totalAll : (abajourSub + aluminumSub + glass + add);
+  const remain = c.remain != null ? c.remain : (totalAll - paidAll);
+
+  document.getElementById('viewAbajourAreaRow').style.display = areas.abajour>0 ? 'flex' : 'none';
+  document.getElementById('viewAbajourAreaVal').textContent = fmtCm(areas.abajour) + ' سم';
+  document.getElementById('viewAbajourSubRow').style.display = areas.abajour>0 ? 'flex' : 'none';
+  document.getElementById('viewAbajourSubVal').textContent = fmt(abajourSub);
+
+  document.getElementById('viewAluminumAreaRow').style.display = areas.rest>0 ? 'flex' : 'none';
+  document.getElementById('viewAluminumAreaVal').textContent = fmtCm(areas.rest) + ' سم';
+  document.getElementById('viewAluminumSubRow').style.display = areas.rest>0 ? 'flex' : 'none';
+  document.getElementById('viewAluminumSubVal').textContent = fmt(aluminumSub);
+
+  document.getElementById('viewGlassRow').style.display = glass ? 'flex' : 'none';
+  document.getElementById('viewGlassVal').textContent = fmt(glass);
+  document.getElementById('viewAddRow').style.display = add ? 'flex' : 'none';
+  document.getElementById('viewAddVal').textContent = fmt(add);
+  document.getElementById('viewTotalVal').textContent = fmt(totalAll);
+  document.getElementById('viewPaidVal').textContent = fmt(paidAll);
+  document.getElementById('viewRemainVal').textContent = fmt(remain);
+  showScreen('screen-view');
+}
+
+function deleteCustomer(){
+  if(!confirm('حذف سجل هذا العميل نهائياً؟')) return;
+  customers = customers.filter(x=>x.id!==viewingId);
+  saveToStorage();
+  goToList();
+}
+
+/* ===================== نسخة احتياطية ===================== */
+function exportBackup(){
+  const data = JSON.stringify(customers, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mastara_backup_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast('تم تصدير النسخة الاحتياطية');
+}
+
+function importBackup(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!Array.isArray(data)) throw new Error();
+      if(customers.length>0 && !confirm('في عملاء محفوظين حالياً. هل تريد استبدالهم بالكامل بالنسخة المستوردة؟')) return;
+      customers = data;
+      saveToStorage();
+      renderCustomerList();
+      toast('تم استيراد النسخة بنجاح ✓');
+    }catch(err){
+      toast('ملف غير صالح');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+/* ===================== بدء التشغيل ===================== */
+renderCustomerList();
+</script>
+</body>
+</html>
